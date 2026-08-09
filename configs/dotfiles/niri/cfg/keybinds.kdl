@@ -7,8 +7,8 @@ binds {
     // https://docs.noctalia.dev/getting-started/keybinds/
 
     Mod+Shift+ESCAPE                     { show-hotkey-overlay; }
-    Mod+H                               hotkey-overlay-title="Open Hotkeys Cheatsheet" { spawn "alacritty" "--class" "hotkeys-cheatsheet" "-e" "micro" "{{HOME}}/.config/niri/cfg/hotkeys-cheatsheet.txt"; }
-    Mod+Shift+H                         hotkey-overlay-title="Open Arch Cheatsheet" { spawn "alacritty" "--class" "arch-cheatsheet" "-e" "micro" "{{HOME}}/.config/niri/cfg/nixos-cheatsheet.txt"; }
+    Mod+H                               hotkey-overlay-title="Open Hotkeys Cheatsheet" { spawn "alacritty" "--class" "hotkeys-cheatsheet" "-e" "micro" "/home/voidlotus/.config/niri/cfg/hotkeys-cheatsheet.txt"; }
+    Mod+Shift+H                         hotkey-overlay-title="Open Arch Cheatsheet" { spawn "alacritty" "--class" "arch-cheatsheet" "-e" "micro" "/home/voidlotus/.config/niri/cfg/nixos-cheatsheet.txt"; }
 
     // ─── Applications ───
     Mod+Return                          hotkey-overlay-title="Open Terminal: Alacritty" { spawn "alacritty"; }
@@ -19,8 +19,8 @@ binds {
     Mod+B                               hotkey-overlay-title="Open Browser: firefox" { spawn "firefox"; }
     Mod+ALT+L                           hotkey-overlay-title="Lock Screen: noctalia lock" { spawn "noctalia" "msg" "session" "lock"; }
     Mod+Shift+Q                         hotkey-overlay-title="Session Menu: noctalia sessionMenu" { spawn "noctalia" "msg" "panel-toggle" "session"; }
-    Mod+V                               hotkey-overlay-title="Open Clipboard: noctalia clipboard" { spawn "noctalia" "msg" "panel-toggle" "clipboard"; }
-    Mod+N                               hotkey-overlay-title="Open Notifications: noctalia notifications" { spawn "noctalia" "msg" "panel-toggle" "control-center" "notifications"; }
+    Mod+V                               hotkey-overlay-title="Open Clipboard: noctalia clipboard" { spawn "noctalia" "msg" "panel-toggle" "launcher"; }
+    Mod+N                               hotkey-overlay-title="Open Notifications: noctalia notifications" { spawn "noctalia" "msg" "panel-toggle" "control-center"; }
     Mod+C                               hotkey-overlay-title="Open Antigravity CLI: agy" { spawn "alacritty" "-e" "agy"; }
     Mod+Shift+J                         hotkey-overlay-title="Open Joplin" { spawn "alacritty" "-e" "joplin"; }
     Mod+W                               hotkey-overlay-title="Open Zen Browser" { spawn "zen-browser"; }

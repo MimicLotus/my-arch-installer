@@ -43,6 +43,14 @@ if [ -d configs/wallpapers ]; then
     cp -r configs/wallpapers/* "$HOME/Pictures/wallpapers/"
 fi
 
+# Deploy Local Bin Scripts
+if [ -d configs/bin ]; then
+    echo "Deploying local bin scripts to ~/.local/bin..."
+    mkdir -p "$HOME/.local/bin"
+    cp -r configs/bin/* "$HOME/.local/bin/"
+    chmod +x "$HOME/.local/bin/"*
+fi
+
 # Replace {{HOME}} placeholder with the actual home directory in deployed files
 echo "Replacing {{HOME}} placeholders in deployed configurations..."
 find "$HOME/.config" -type f 2>/dev/null | while read -r file; do

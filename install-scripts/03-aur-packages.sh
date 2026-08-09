@@ -31,4 +31,26 @@ if [ ${#PACKAGES[@]} -eq 0 ]; then
 fi
 
 echo "Installing AUR packages using $HELPER..."
-$HELPER -S --needed --noconfirm "${PACKAGES[@]}"
+if ! $HELPER -S --needed --noconfirm "${PACKAGES[@]}"; then
+    echo "Batch installation encountered an error. Retrying packages individually..."
+    FAILED=()
+    for pkg in "${PACKAGES[@]}"; do
+        echo "Installing $pkg..."
+        if ! $HELPER -S --needed --noconfirm "$pkg"; then
+            if [ "$pkg" = "wallust" ] && command -v cargo &>/dev/null; then
+                echo "Attempting cargo fallback for wallust..."
+                if cargo install wallust; then
+                    echo "wallust installed successfully via cargo."
+                    continue
+                fi
+            fi
+            echo "Warning: Failed to install $pkg"
+            FAILED+=("$pkg")
+        fi
+    done
+    if [ ${#FAILED[@]} -gt 0 ]; then
+        echo "The following AUR packages could not be installed: ${FAILED[*]}"
+        # If non-critical AUR packages failed, exit 0 so installer can continue
+    fi
+fi
+

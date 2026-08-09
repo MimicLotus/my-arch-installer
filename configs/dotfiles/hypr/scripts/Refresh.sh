@@ -31,9 +31,9 @@ sleep 0.1
 #ags -q && ags &
 
 # quit quickshell & relaunch quickshell
-pkill qs
+pkill noctalia
 sleep 0.1
-qs -c noctalia-shell &
+noctalia &
 
 # some process to kill
 for pid in $(pidof waybar rofi swaync ags swaybg); do

@@ -1,11 +1,12 @@
 accountsservice
 acpi
 adobe-source-code-pro-fonts
-adw-gtk3
+adw-gtk-theme
 alacritty
 alsa-plugins
 alsa-utils
 awesome-terminal-fonts
+awww
 base
 base-devel
 bash-completion
@@ -48,6 +49,7 @@ file-roller
 fsarchiver
 git
 github-cli
+ghostty
 glances
 gnome-system-monitor
 go
@@ -67,6 +69,7 @@ hyprpolkitagent
 inetutils
 iwd
 jfsutils
+joplin-desktop
 kitty
 kvantum
 less
@@ -78,6 +81,7 @@ libopenraw
 libspng
 limine
 limine-mkinitcpio-hook
+limine-snapper-sync
 linux-firmware
 logrotate
 loupe
@@ -110,6 +114,7 @@ noto-fonts
 noto-fonts-cjk
 noto-fonts-emoji
 nss-mdns
+niri-git
 nvtop
 nwg-displays
 nwg-look
@@ -149,6 +154,7 @@ rsync
 s-nail
 sddm
 sg3_utils
+shelly
 signal-desktop
 slurp
 smartmontools
@@ -195,4 +201,5 @@ xfsprogs
 xl2tpd
 yad
 yt-dlp
+zen-browser-bin
 
