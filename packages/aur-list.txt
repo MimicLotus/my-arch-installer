@@ -9,3 +9,10 @@ ttf-victor-mono
 hyprswitch
 sddm-conf-git
 wallust
+niri-git
+noctalia-qs
+noctalia-shell-git
+awww
+limine-snapper-sync
+shelly
+zen-browser-bin

@@ -4,7 +4,6 @@ alacritty
 alsa-plugins
 alsa-utils
 awesome-terminal-fonts
-awww
 base
 base-devel
 bash-completion
@@ -75,7 +74,6 @@ libopenraw
 libspng
 limine
 limine-mkinitcpio-hook
-limine-snapper-sync
 linux-firmware
 logrotate
 loupe
@@ -104,8 +102,6 @@ networkmanager
 networkmanager-openvpn
 nfs-utils
 nilfs-utils
-noctalia-qs
-noctalia-shell
 noto-fonts
 noto-fonts-cjk
 noto-fonts-emoji
@@ -149,7 +145,6 @@ rsync
 s-nail
 sddm
 sg3_utils
-shelly
 slurp
 smartmontools
 snapper
@@ -195,5 +190,4 @@ xfsprogs
 xl2tpd
 yad
 yt-dlp
-zen-browser-bin
 
