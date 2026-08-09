@@ -1,5 +1,7 @@
 accountsservice
+acpi
 adobe-source-code-pro-fonts
+adw-gtk3
 alacritty
 alsa-plugins
 alsa-utils
@@ -16,6 +18,7 @@ bluez-libs
 bluez-obex
 bluez-utils
 btop
+brightnessctl
 btrfs-assistant
 btrfs-progs
 cantarell-fonts
@@ -27,6 +30,7 @@ cups-filters
 cups-pdf
 device-mapper
 diffutils
+discord
 dmidecode
 dnsmasq
 dosfstools
@@ -145,6 +149,7 @@ rsync
 s-nail
 sddm
 sg3_utils
+signal-desktop
 slurp
 smartmontools
 snapper

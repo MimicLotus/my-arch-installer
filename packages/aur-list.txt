@@ -16,3 +16,8 @@ awww
 limine-snapper-sync
 shelly
 zen-browser-bin
+google-chrome
+joplin-desktop
+ghostty-git
+spicetify-cli
+bibata-cursor-theme
