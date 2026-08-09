@@ -27,3 +27,4 @@ config-file = ?~/.config/ghostty/theme.conf
 
 # Wallust (optional): wallust template should write Ghostty colors here; it will override theme colors.
 config-file = ?~/.config/ghostty/wallust.conf
+# theme = noctalia

@@ -52,6 +52,9 @@ kitty.target = '~/.config/kitty/kitty-themes/01-Wallust.conf'
 ghostty.template = 'colors-ghostty.conf'
 ghostty.target = '~/.config/ghostty/wallust.conf'
 
+alacritty.template = 'colors-alacritty.toml'
+alacritty.target = '~/.config/alacritty/themes/wallust.toml'
+
 quickshell.template = 'qml_color.json'
 quickshell.target = '~/.config/quickshell/qml_color.json'
 

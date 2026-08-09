@@ -25,12 +25,19 @@ if command -v wallust >/dev/null 2>&1; then
     for file in "$HOME/.config/rofi/wallust/colors-rofi.rasi" \
                 "$HOME/.config/kitty/kitty-themes/01-Wallust.conf" \
                 "$HOME/.config/cava/config" \
-                "$HOME/.config/ghostty/wallust.conf"; do
+                "$HOME/.config/ghostty/wallust.conf" \
+                "$HOME/.config/alacritty/themes/wallust.toml"; do
         if [ -L "$file" ]; then
             rm -f "$file"
         fi
     done
-    wallust run -s "$wallpaper_path" || true
+    wallust run "$wallpaper_path" || true
+    
+    # Sync Kitty current theme & reload if Kitty is running
+    if [ -f "$HOME/.config/kitty/kitty-themes/01-Wallust.conf" ]; then
+        cp -f "$HOME/.config/kitty/kitty-themes/01-Wallust.conf" "$HOME/.config/kitty/current-theme.conf" 2>/dev/null || true
+        pkill -USR1 kitty 2>/dev/null || true
+    fi
 else
     echo "Wallust command not found." >&2
 fi
