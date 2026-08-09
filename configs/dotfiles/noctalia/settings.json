@@ -457,7 +457,7 @@
         "screenUnlock": "",
         "session": "",
         "startup": "",
-        "wallpaperChange": ""
+        "wallpaperChange": "{{HOME}}/.config/noctalia/wallpaper_change.sh"
     },
     "idle": {
         "customCommands": "[]",
