@@ -30,9 +30,9 @@ match.app_id = "Alacritty"
 default_size = [952, 580]
 default_position = { x = 440, y = 258 }
 
-# [[window_rule]]
-# match.is_focused = false
-# opacity = 0.55
+[[window_rule]]
+match.is_focused = false
+opacity = 0.55
 
 # Layer rules (see docs/user/rules.md#layer-rules) ---------------------------
 
