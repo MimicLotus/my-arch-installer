@@ -48,9 +48,9 @@
 
 
 # Scratchpad
-"Mod+Shift+Space" = "window-move-to-scratchpad"
-"Mod+Space" = "scratchpad-toggle"
-"Mod+Ctrl+Space" = "window-restore-from-scratchpad"
+"Mod+Shift+K" = "window-move-to-scratchpad"
+"Mod+K" = "scratchpad-toggle"
+"Mod+Ctrl+K" = "window-restore-from-scratchpad"
 "Mod+Tab" = "scratchpad-focus-next"
 
 # Workspace Switching (matching Niri config)
