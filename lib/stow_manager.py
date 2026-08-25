@@ -25,30 +25,35 @@ class StowManager:
         ]
 
     def backup_conflicts(self, package_name, log_callback=None):
-        """Back up conflicting non-symlink files before stowing."""
+        """Back up conflicting non-symlink directories and files before stowing."""
         pkg_path = os.path.join(self.stow_dir, package_name)
         if not os.path.exists(pkg_path):
             return
 
         timestamp = datetime.datetime.now().strftime("%Y%m%d_%H%M%S")
+        protected_containers = {".config", ".local", ".local/bin", "Pictures", "Pictures/wallpapers"}
 
+        # Check top-level items inside package (e.g. .config/alacritty, .bashrc, etc.)
         for root, dirs, files in os.walk(pkg_path):
             rel_path = os.path.relpath(root, pkg_path)
-            if rel_path == ".":
-                target_root = self.target_dir
-            else:
-                target_root = os.path.join(self.target_dir, rel_path)
+            if rel_path == "." or rel_path in protected_containers:
+                continue
 
-            for f in files:
-                target_file = os.path.join(target_root, f)
-                if os.path.exists(target_file) and not os.path.islink(target_file):
-                    backup_path = f"{target_file}.bak-{timestamp}"
-                    msg = f"Backing up existing file: {target_file} -> {backup_path}"
-                    if log_callback:
-                        log_callback(msg)
-                    else:
-                        print(msg)
-                    shutil.move(target_file, backup_path)
+            target_path = os.path.join(self.target_dir, rel_path)
+            if os.path.exists(target_path) and not os.path.islink(target_path):
+                # If target is a directory containing unmanaged files, backup the whole directory
+                if os.path.isdir(target_path) and rel_path not in protected_containers:
+                    backup_path = f"{target_path}.bak-{timestamp}"
+                    msg = f"Backing up existing directory: {target_path} -> {backup_path}"
+                    if log_callback: log_callback(msg)
+                    else: print(msg)
+                    shutil.move(target_path, backup_path)
+                elif os.path.isfile(target_path):
+                    backup_path = f"{target_path}.bak-{timestamp}"
+                    msg = f"Backing up existing file: {target_path} -> {backup_path}"
+                    if log_callback: log_callback(msg)
+                    else: print(msg)
+                    shutil.move(target_path, backup_path)
 
     def stow_package(self, package_name, log_callback=None):
         """Stow a package into the target directory."""
