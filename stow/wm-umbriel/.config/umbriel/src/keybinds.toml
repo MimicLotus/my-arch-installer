@@ -32,6 +32,7 @@
 
 # Window & Layout Management
 "Mod+Q" = "window-close"
+"Mod+Space" = "window-toggle-maximize"
 "Mod+T" = "spawn:/home/voidlotus/.config/umbriel/scripts/set-layout-dwindle.sh"
 "Mod+R" = "spawn:/home/voidlotus/.config/umbriel/scripts/set-layout-ribbon.sh"
 "Mod+F" = "window-toggle-fullscreen"
