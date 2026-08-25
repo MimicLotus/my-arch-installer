@@ -62,6 +62,7 @@ class StowManager:
         cmd = [
             "stow",
             "-v",
+            "--adopt",
             "-R",
             "-d", self.stow_dir,
             "-t", self.target_dir,
