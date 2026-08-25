@@ -58,6 +58,9 @@ alacritty.target = '~/.config/alacritty/themes/wallust.toml'
 quickshell.template = 'qml_color.json'
 quickshell.target = '~/.config/quickshell/qml_color.json'
 
+umbriel.template = 'colors-umbriel.toml'
+umbriel.target = '~/.config/umbriel/noctalia.toml'
+
 #swaync.template = 'colors-swaync.css'
 #swaync.target = '~/.config/swaync/wallust/colors-wallust.css'
 

@@ -656,7 +656,7 @@
     "templates": {
         "activeTemplates": [
             {
-                "enabled": false,
+                "enabled": true,
                 "id": "alacritty"
             },
             {

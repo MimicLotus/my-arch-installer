@@ -1,13 +1,13 @@
 [colors.primary]
-background = '#000000'
+background = '{{colors.terminal_background.default.hex}}'
 foreground = '{{colors.terminal_foreground.default.hex}}'
 
 [colors.cursor]
-text = '#000000'
+text = '{{colors.terminal_cursor_text.default.hex}}'
 cursor = '{{colors.terminal_cursor.default.hex}}'
 
 [colors.vi_mode_cursor]
-text = '#000000'
+text = '{{colors.background.default.hex}}'
 cursor = '{{colors.primary.default.hex}}'
 
 [colors.search.matches]

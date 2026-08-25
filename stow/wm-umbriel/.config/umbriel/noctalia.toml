@@ -1,3 +1,4 @@
+# Wallust template - colors for Umbriel window manager
 [colors]
 background = "#1A1E1DF0"
 text_primary = "#D2F1DBFF"
@@ -9,7 +10,7 @@ error = "#11211BFF"
 
 [appearance]
 border_focused = "#2F6744FF"
-border_unfocused = "#414443FF"
-scratchpad_border_focused = "#2B4C38FF"
-scratchpad_border_unfocused = "#809F88FF"
+border_unfocused = "#809F88FF"
+scratchpad_border_focused = "#224B34FF"
+scratchpad_border_unfocused = "#809F8880"
 insert_hint_color = "#2F674480"

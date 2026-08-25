@@ -1,6 +1,8 @@
 [general]
-import = ["~/.config/alacritty/themes/wallust.toml"]
-working_directory = "None"
+import = [
+    "~/.config/alacritty/themes/wallust.toml",
+    "~/.config/alacritty/themes/noctalia.toml",
+]
 live_config_reload = true
 
 [env]
@@ -11,7 +13,7 @@ WINIT_X11_SCALE_FACTOR = "1.0"
 dimensions = { columns = 100, lines = 30 }
 dynamic_padding = true
 decorations = "Full"
-opacity = 0.7
+opacity = 0.8
 title = "Alacritty@CachyOS"
 class = { instance = "Alacritty", general = "Alacritty" }
 decorations_theme_variant = "Dark"

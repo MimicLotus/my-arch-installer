@@ -26,13 +26,19 @@ if command -v wallust >/dev/null 2>&1; then
                 "$HOME/.config/kitty/kitty-themes/01-Wallust.conf" \
                 "$HOME/.config/cava/config" \
                 "$HOME/.config/ghostty/wallust.conf" \
-                "$HOME/.config/alacritty/themes/wallust.toml"; do
+                "$HOME/.config/alacritty/themes/wallust.toml" \
+                "$HOME/.config/umbriel/noctalia.toml"; do
         if [ -L "$file" ]; then
             rm -f "$file"
         fi
     done
     wallust run "$wallpaper_path" || true
     
+    # Reload Umbriel window manager config
+    if command -v umbriel >/dev/null 2>&1; then
+        umbriel msg config-reload 2>/dev/null || true
+    fi
+
     # Sync Kitty current theme & reload if Kitty is running
     if [ -f "$HOME/.config/kitty/kitty-themes/01-Wallust.conf" ]; then
         cp -f "$HOME/.config/kitty/kitty-themes/01-Wallust.conf" "$HOME/.config/kitty/current-theme.conf" 2>/dev/null || true
