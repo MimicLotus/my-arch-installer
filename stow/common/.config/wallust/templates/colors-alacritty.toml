@@ -1,10 +1,10 @@
 # Wallust template - colors for Alacritty
 [colors.primary]
-background = '{{background}}'
+background = '#000000'
 foreground = '{{foreground}}'
 
 [colors.cursor]
-text = '{{background}}'
+text = '#000000'
 cursor = '{{cursor}}'
 
 [colors.selection]
