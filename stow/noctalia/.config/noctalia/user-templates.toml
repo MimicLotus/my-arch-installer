@@ -1,7 +1,3 @@
 [config]
 
 [templates]
-
-[templates.alacritty]
-input_path = "~/.config/noctalia/templates/alacritty.toml"
-output_path = "$XDG_CONFIG_HOME/alacritty/themes/noctalia.toml"

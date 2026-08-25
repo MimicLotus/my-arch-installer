@@ -1,8 +1,5 @@
 [general]
-import = [
-    "~/.config/alacritty/themes/wallust.toml",
-    "~/.config/alacritty/themes/noctalia.toml",
-]
+import = ["~/.config/alacritty/themes/wallust.toml"]
 working_directory = "None"
 live_config_reload = true
 
@@ -32,9 +29,6 @@ size = 12.0
 
 [colors]
 draw_bold_text_with_bright_colors = true
-
-[colors.primary]
-background = "#000000"
 
 [selection]
 semantic_escape_chars = ",│`|:\"' ()[]{}<>\t"
