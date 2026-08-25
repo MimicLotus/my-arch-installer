@@ -32,7 +32,7 @@ default_position = { x = 440, y = 258 }
 
 [[window_rule]]
 match.is_focused = false
-opacity = 0.55
+opacity = 0.7
 
 # Layer rules (see docs/user/rules.md#layer-rules) ---------------------------
 

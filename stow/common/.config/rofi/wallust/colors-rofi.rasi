@@ -32,10 +32,10 @@ color0: #414443;
 color1: #11211B;
 color2: #224B34;
 color3: #2B4C38;
-color4: #2F6844;
+color4: #2F6744;
 color5: #457655;
 color6: #5FA172;
-color7: #B7E3C3;
+color7: #B7E2C3;
 color8: #809F88;
 color9: #162C24;
 color10: #2E6345;
@@ -43,7 +43,7 @@ color11: #39654B;
 color12: #3F8A5B;
 color13: #5C9E71;
 color14: #7FD798;
-color15: #B7E3C3;
+color15: #B7E2C3;
 
 
 }
