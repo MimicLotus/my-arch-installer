@@ -19,6 +19,7 @@
 "Mod+Shift+S" = "spawn:noctalia msg panel-toggle control-center"
 "Mod+N" = "spawn:noctalia msg panel-toggle control-center"
 "Mod+V" = "spawn:noctalia msg panel-toggle launcher"
+"Mod+Alt+Space" = "spawn:noctalia msg panel-toggle wallpaper"
 "Mod+Shift+Q" = "spawn:noctalia msg panel-toggle session"
 "Mod+Alt+L" = "spawn:noctalia msg session lock"
 "Alt+Tab" = "window-focus-next"
