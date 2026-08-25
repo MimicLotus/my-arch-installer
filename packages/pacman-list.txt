@@ -199,6 +199,7 @@ xdg-desktop-portal-hyprland
 xdg-user-dirs
 xfsprogs
 xl2tpd
+xwayland-satellite
 yad
 yt-dlp
 zen-browser-bin

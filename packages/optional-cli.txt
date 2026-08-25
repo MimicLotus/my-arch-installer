@@ -1,0 +1,24 @@
+# Command-Line Utilities & TUI Tools
+cava
+yt-dlp
+cliphist
+plocate
+cpupower
+hwinfo
+fastfetch
+btop
+glances
+nvtop
+ripgrep
+lsd
+duf
+micro
+vim
+nano
+github-cli
+stow
+bc
+pv
+less
+man-db
+man-pages

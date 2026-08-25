@@ -1,0 +1,96 @@
+# Keybinds (see docs/user/keybinds.md) --------------------------------------
+
+[keybinds]
+# Applications (matching Niri config)
+"Mod+Return" = "spawn:alacritty"
+"Mod+Shift+Return" = "spawn:thunar"
+"Mod+E" = "spawn:nautilus"
+"Mod+B" = "spawn:firefox"
+"Mod+W" = "spawn:zen-browser"
+"Mod+Shift+W" = "spawn:google-chrome-stable"
+"Mod+C" = "spawn:alacritty -e agy"
+"Mod+Shift+J" = "spawn:alacritty -e joplin"
+"Mod+H" = "cheatsheet-toggle"
+"Mod+Shift+H" = "spawn:alacritty --class arch-cheatsheet -e micro /home/voidlotus/.config/niri/cfg/nixos-cheatsheet.txt"
+
+# Noctalia Shell Integration (matching Niri config)
+"Mod+D" = "spawn:noctalia msg panel-toggle launcher"
+"Mod+S" = "spawn:noctalia msg settings-toggle"
+"Mod+Shift+S" = "spawn:noctalia msg panel-toggle control-center"
+"Mod+N" = "spawn:noctalia msg panel-toggle control-center"
+"Mod+V" = "spawn:noctalia msg panel-toggle launcher"
+"Mod+Shift+Q" = "spawn:noctalia msg panel-toggle session"
+"Mod+Alt+L" = "spawn:noctalia msg session lock"
+"Alt+Tab" = "window-focus-next"
+"Mod+Shift+P" = "spawn:/home/voidlotus/.config/umbriel/scripts/toggle-screen-recording.sh"
+
+# Screenshots
+"Print" = "spawn:/home/voidlotus/.config/hypr/scripts/ScreenShot.sh --now"
+"Mod+bracketleft" = "spawn:/home/voidlotus/.config/hypr/scripts/ScreenShot.sh --area"
+"Mod+Shift+bracketleft" = "spawn:/home/voidlotus/.config/hypr/scripts/ScreenShot.sh --area"
+
+
+# Window & Layout Management
+"Mod+Q" = "window-close"
+"Mod+T" = "spawn:/home/voidlotus/.config/umbriel/scripts/set-layout-dwindle.sh"
+"Mod+R" = "spawn:/home/voidlotus/.config/umbriel/scripts/set-layout-ribbon.sh"
+"Mod+F" = "window-toggle-fullscreen"
+"Mod+Shift+F" = "spawn:/home/voidlotus/.config/umbriel/scripts/toggle-window-floating.sh"
+"Mod+P" = "window-toggle-pinned"
+"Mod+M" = "window-toggle-maximize-to-edges"
+"Mod+O" = "overview-toggle"
+
+# Window Focus Navigation
+"Mod+Left" = "window-focus-left"
+"Mod+Right" = "window-focus-right"
+"Mod+Up" = "window-focus-up"
+"Mod+Down" = "window-focus-down"
+
+
+# Scratchpad
+"Mod+Shift+Space" = "window-move-to-scratchpad"
+"Mod+Space" = "scratchpad-toggle"
+"Mod+Ctrl+Space" = "window-restore-from-scratchpad"
+"Mod+Tab" = "scratchpad-focus-next"
+
+# Workspace Switching (matching Niri config)
+"Mod+1" = "workspace-switch:1"
+"Mod+2" = "workspace-switch:2"
+"Mod+3" = "workspace-switch:3"
+"Mod+4" = "workspace-switch:4"
+"Mod+5" = "workspace-switch:5"
+"Mod+6" = "workspace-switch:6"
+"Mod+7" = "workspace-switch:7"
+"Mod+8" = "workspace-switch:8"
+"Mod+9" = "workspace-switch:9"
+
+"Mod+Shift+Up" = "workspace-previous"
+"Mod+Shift+Down" = "workspace-next"
+
+# Move Window to Workspace (matching Niri config)
+"Mod+Shift+1" = "window-move-to-workspace:1"
+"Mod+Shift+2" = "window-move-to-workspace:2"
+"Mod+Shift+3" = "window-move-to-workspace:3"
+"Mod+Shift+4" = "window-move-to-workspace:4"
+"Mod+Shift+5" = "window-move-to-workspace:5"
+"Mod+Shift+6" = "window-move-to-workspace:6"
+"Mod+Shift+7" = "window-move-to-workspace:7"
+"Mod+Shift+8" = "window-move-to-workspace:8"
+"Mod+Shift+9" = "window-move-to-workspace:9"
+
+# Media & Volume Keys (matching Niri config)
+"XF86AudioRaiseVolume" = "spawn:noctalia msg volume-up"
+"XF86AudioLowerVolume" = "spawn:noctalia msg volume-down"
+"XF86AudioMute" = "spawn:noctalia msg volume-mute"
+"XF86AudioMicMute" = "spawn:noctalia msg mic-mute"
+"XF86AudioNext" = "spawn:noctalia msg media next"
+"XF86AudioPrev" = "spawn:noctalia msg media previous"
+"XF86AudioPlay" = "spawn:noctalia msg media toggle"
+"XF86AudioPause" = "spawn:noctalia msg media toggle"
+"XF86MonBrightnessUp" = "spawn:noctalia msg brightness-up"
+"XF86MonBrightnessDown" = "spawn:noctalia msg brightness-down"
+"Mod+Minus" = "window-modify-width:-0.1"
+"Mod+Plus" = "window-modify-width:0.1"
+"Mod+Equal" = "window-modify-width:0.1"
+# "Mod+C" = "window-center"
+"Mod+Shift+T" = "spawn:/home/voidlotus/.config/umbriel/scripts/toggle-workspace-layout.sh"

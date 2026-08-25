@@ -25,8 +25,8 @@ if [ "$CHOICE" = "yay" ]; then
     git clone https://aur.archlinux.org/yay-bin.git
     cd yay-bin || exit 1
 else
-    git clone https://aur.archlinux.org/paru-bin.git
-    cd paru-bin || exit 1
+    git clone https://aur.archlinux.org/paru.git
+    cd paru || exit 1
 fi
 
 makepkg -si --noconfirm
