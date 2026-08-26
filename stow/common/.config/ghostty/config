@@ -1,6 +1,6 @@
 adjust-cell-height = 10%
 background-blur-radius = 60
-background-opacity = 1.00
+background-opacity = 0.50
 bold-is-bright = false
 confirm-close-surface = false
 cursor-style = bar

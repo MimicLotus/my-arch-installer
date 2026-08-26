@@ -6,6 +6,7 @@ from lib.system_check import get_system_summary
 from lib.package_manager import PackageManager
 from lib.stow_manager import StowManager
 from lib.cac_setup import setup_cac
+from lib.display_manager import DisplayManagerHelper
 
 def run_cli_installer():
     print("==========================================================")
@@ -18,7 +19,13 @@ def run_cli_installer():
         symbol = "✓" if status else "⚠️"
         print(f"[{symbol}] {key.upper()}: {msg}")
 
-    print("\n--- 1. Select Window Manager ---")
+    print("\n--- 1. Select Installation Profile ---")
+    print("1) Full Profile: Custom dotfiles, theming, blur, & shell configurations (Recommended)")
+    print("2) Vanilla Profile: Package installation only (No dotfiles copied, clean $HOME)")
+    profile_choice = input("Select Profile [1-2] (Default: 1): ").strip()
+    is_vanilla = (profile_choice == "2")
+
+    print("\n--- 2. Select Window Manager ---")
     print("1) Umbriel Wayland Compositor (Recommended)")
     print("2) Hyprland")
     print("3) Niri")
@@ -29,6 +36,7 @@ def run_cli_installer():
 
     pm = PackageManager()
     sm = StowManager()
+    dm = DisplayManagerHelper()
 
     # Base packages
     selected_packages = set(pm.read_package_file("core.txt"))
@@ -46,15 +54,25 @@ def run_cli_installer():
         ("DoD CAC Reader Support", "optional-cac.txt", False),
     ]
 
-    print("\n--- 2. Select Optional Package Groups ---")
+    print("\n--- 3. Select Optional Package Groups ---")
     for name, fname, default_on in categories:
         default_str = "Y/n" if default_on else "y/N"
         ans = input(f"Install {name}? [{default_str}]: ").strip().lower()
         if (default_on and ans != "n") or (not default_on and ans == "y"):
             selected_packages.update(pm.read_package_file(fname))
 
+    # Display Manager Selection
+    print("\n--- 4. Select Display Manager / Greeter ---")
+    print("1) Noctalia Greeter (Modern greetd + frosted blur + avatar support) (Recommended)")
+    print("2) SDDM (Simple SDDM 2 theme)")
+    print("3) None (Console / TTY login)")
+    dm_choice_in = input("Select Display Manager [1-3] (Default: 1): ").strip()
+    dm_map = {"1": "noctalia-greeter", "2": "sddm", "3": "none"}
+    selected_dm = dm_map.get(dm_choice_in, "noctalia-greeter")
+    selected_packages.update(dm.get_dm_packages(selected_dm))
+
     # AUR Helper
-    print("\n--- 3. Select AUR Helper ---")
+    print("\n--- 5. Select AUR Helper ---")
     print("1) yay (Recommended)")
     print("2) paru")
     aur_choice = input("Select AUR Helper [1-2] (Default: 1): ").strip()
@@ -62,7 +80,9 @@ def run_cli_installer():
 
     print("\n==========================================================")
     print(f"Summary:")
+    print(f" - Profile: {'Vanilla (No Dotfiles)' if is_vanilla else 'Full Custom Dotfiles'}")
     print(f" - Target WM: {selected_wm}")
+    print(f" - Display Manager: {selected_dm}")
     print(f" - Packages to install: {len(selected_packages)}")
     print(f" - AUR Helper: {helper_choice}")
     print("==========================================================")
@@ -89,13 +109,21 @@ def run_cli_installer():
             print(f"\n[*] Installing {len(aur_pkgs)} AUR packages...")
             pm.install_aur_packages(aur_pkgs, helper, print)
 
-    # Stow Dotfiles
-    print("\n[*] Deploying dotfiles with GNU Stow...")
-    stow_modules = ["common", "shell", selected_wm, "noctalia", "bin", "wallpapers"]
-    for mod in stow_modules:
-        sm.stow_package(mod, print)
+    # Stow Dotfiles (Only in Full profile)
+    if not is_vanilla:
+        print("\n[*] Deploying dotfiles with GNU Stow...")
+        stow_modules = ["common", "shell", selected_wm, "noctalia", "bin", "wallpapers"]
+        for mod in stow_modules:
+            sm.stow_package(mod, print)
 
-    sm.replace_home_placeholders(print)
+        sm.replace_home_placeholders(print)
+    else:
+        print("\n[*] Vanilla Profile selected: Skipping dotfile deployment.")
+
+    # Setup Display Manager
+    if selected_dm != "none":
+        print(f"\n[*] Configuring display manager ({selected_dm})...")
+        dm.setup_display_manager(selected_dm, selected_wm, print)
 
     # CAC setup if selected
     if any("ccid" in p for p in selected_packages):

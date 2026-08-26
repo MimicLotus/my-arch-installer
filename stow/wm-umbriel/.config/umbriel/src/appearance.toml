@@ -6,13 +6,14 @@ corner_radius = 10
 outer_border_width = 0
 
     [appearance.blur]
-    brightness = 0.5
-    contrast = 0.90000000000000002
     enabled = true
-    noise = 0.13
-    passes = 5
-    radius = 6
-    saturation = 1.1000000000000001
+    optimized = true
+    passes = 4
+    radius = 7
+    noise = 0.02
+    brightness = 0.90
+    contrast = 0.90
+    saturation = 1.15
 
     [appearance.shadow]
     color = '#0000007F'
@@ -20,5 +21,3 @@ outer_border_width = 0
     offset_x = 2
     offset_y = 2
     softness = 10
-
-[colors]

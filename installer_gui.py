@@ -28,6 +28,7 @@ from lib.system_check import get_system_summary
 from lib.package_manager import PackageManager
 from lib.stow_manager import StowManager
 from lib.cac_setup import setup_cac
+from lib.display_manager import DisplayManagerHelper
 
 # Custom Dark Theme Stylesheet (Calamares style)
 DARK_STYLE = """
@@ -166,14 +167,17 @@ class InstallerWindow(QtWidgets.QMainWindow):
     def __init__(self):
         super().__init__()
         self.setWindowTitle("Arch System Replicator & Setup Wizard")
-        self.resize(920, 620)
+        self.resize(960, 650)
         self.setStyleSheet(DARK_STYLE)
 
         self.pm = PackageManager()
         self.sm = StowManager()
+        self.dm = DisplayManagerHelper()
 
         # Selected state
-        self.selected_wm = "wm-umbriel"  # "wm-umbriel", "wm-hyprland", "wm-niri"
+        self.is_vanilla = False
+        self.selected_wm = "wm-umbriel"
+        self.selected_dm = "noctalia-greeter"
         self.selected_packages = set()
         self.selected_stow_modules = set()
         self.aur_helper = "yay"
@@ -200,18 +204,19 @@ class InstallerWindow(QtWidgets.QMainWindow):
         self.step_list = QtWidgets.QListWidget()
         self.step_list.setObjectName("stepList")
         steps = [
-            "1. Welcome & System",
+            "1. Welcome & Profile",
             "2. Window Manager",
-            "3. Package Selection",
-            "4. Dotfiles & Stow",
-            "5. Review Summary",
-            "6. Installation",
-            "7. Complete"
+            "3. Display Manager",
+            "4. Package Selection",
+            "5. Dotfiles & Stow",
+            "6. Review Summary",
+            "7. Installation",
+            "8. Complete"
         ]
         for s in steps:
             self.step_list.addItem(s)
         self.step_list.setCurrentRow(0)
-        self.step_list.setEnabled(False) # Controlled by buttons
+        self.step_list.setEnabled(False)
         sidebar_layout.addWidget(self.step_list)
         sidebar_layout.addStretch()
 
@@ -227,6 +232,7 @@ class InstallerWindow(QtWidgets.QMainWindow):
         # Build Pages
         self.page_welcome = self.create_page_welcome()
         self.page_wm = self.create_page_wm()
+        self.page_dm = self.create_page_dm()
         self.page_packages = self.create_page_packages()
         self.page_stow = self.create_page_stow()
         self.page_summary = self.create_page_summary()
@@ -235,6 +241,7 @@ class InstallerWindow(QtWidgets.QMainWindow):
 
         self.stack.addWidget(self.page_welcome)
         self.stack.addWidget(self.page_wm)
+        self.stack.addWidget(self.page_dm)
         self.stack.addWidget(self.page_packages)
         self.stack.addWidget(self.page_stow)
         self.stack.addWidget(self.page_summary)
@@ -270,13 +277,35 @@ class InstallerWindow(QtWidgets.QMainWindow):
         title.setStyleSheet("font-size: 22px; font-weight: bold; color: #7AA3FF;")
         layout.addWidget(title)
 
-        desc = QtWidgets.QLabel("This wizard will help you bootstrap a clean Arch Linux desktop environment, select your preferred Window Manager / Compositor, install packages, and deploy modular dotfiles with GNU Stow.")
+        desc = QtWidgets.QLabel("Choose an installation profile and verify your environment before continuing.")
         desc.setWordWrap(True)
-        desc.setStyleSheet("color: #A0A0B0; margin-bottom: 15px;")
+        desc.setStyleSheet("color: #A0A0B0; margin-bottom: 10px;")
         layout.addWidget(desc)
 
-        group = QtWidgets.QGroupBox("System Environment Check")
-        g_layout = QtWidgets.QVBoxLayout(group)
+        # Installation Profile Selection Group
+        profile_group = QtWidgets.QGroupBox("Installation Profile")
+        p_layout = QtWidgets.QVBoxLayout(profile_group)
+
+        self.rb_profile_full = QtWidgets.QRadioButton("Full Custom Profile (Recommended)")
+        self.rb_profile_full.setChecked(True)
+        lbl_pf = QtWidgets.QLabel("  Installs packages, deploys tailored dotfiles with GNU Stow, enables dynamic theming, blur shaders, and custom shell configs.")
+        lbl_pf.setStyleSheet("color: #8A8A98; margin-left: 24px; margin-bottom: 6px;")
+
+        self.rb_profile_vanilla = QtWidgets.QRadioButton("Vanilla Profile (Packages Only)")
+        lbl_pv = QtWidgets.QLabel("  Installs official/AUR packages only. Does NOT copy or stow dotfiles to $HOME, leaving user configurations completely clean.")
+        lbl_pv.setStyleSheet("color: #8A8A98; margin-left: 24px;")
+
+        self.rb_profile_full.toggled.connect(self.on_profile_toggled)
+
+        p_layout.addWidget(self.rb_profile_full)
+        p_layout.addWidget(lbl_pf)
+        p_layout.addWidget(self.rb_profile_vanilla)
+        p_layout.addWidget(lbl_pv)
+        layout.addWidget(profile_group)
+
+        # System Environment Check Group
+        env_group = QtWidgets.QGroupBox("System Environment Check")
+        g_layout = QtWidgets.QVBoxLayout(env_group)
 
         checks = get_system_summary()
         for key, (status, msg) in checks.items():
@@ -285,9 +314,20 @@ class InstallerWindow(QtWidgets.QMainWindow):
             lbl = QtWidgets.QLabel(f"<span style='color:{color}; font-weight:bold;'>[{icon}] {key.upper()}</span>: {msg}")
             g_layout.addWidget(lbl)
 
-        layout.addWidget(group)
+        layout.addWidget(env_group)
         layout.addStretch()
         return page
+
+    def on_profile_toggled(self):
+        self.is_vanilla = self.rb_profile_vanilla.isChecked()
+        if hasattr(self, 'cb_stow_common'):
+            stow_enabled = not self.is_vanilla
+            self.cb_stow_common.setEnabled(stow_enabled)
+            self.cb_stow_shell.setEnabled(stow_enabled)
+            self.cb_stow_wm.setEnabled(stow_enabled)
+            self.cb_stow_noctalia.setEnabled(stow_enabled)
+            self.cb_stow_bin.setEnabled(stow_enabled)
+            self.cb_stow_wallpapers.setEnabled(stow_enabled)
 
     def create_page_wm(self):
         page = QtWidgets.QWidget()
@@ -297,25 +337,22 @@ class InstallerWindow(QtWidgets.QMainWindow):
         title.setStyleSheet("font-size: 20px; font-weight: bold; color: #7AA3FF;")
         layout.addWidget(title)
 
-        desc = QtWidgets.QLabel("Choose the primary Window Manager to install. The installer will install its dependencies and deploy matching dotfiles.")
+        desc = QtWidgets.QLabel("Choose the primary Window Manager to install.")
         desc.setWordWrap(True)
         desc.setStyleSheet("color: #A0A0B0; margin-bottom: 10px;")
         layout.addWidget(desc)
 
         self.wm_group_btn = QtWidgets.QButtonGroup(page)
 
-        # Umbriel Card
         self.rb_umbriel = QtWidgets.QRadioButton("Umbriel Wayland Compositor (Recommended)")
         self.rb_umbriel.setChecked(True)
         lbl_u = QtWidgets.QLabel("  Modern scrolling Wayland compositor with Noctalia shell integration, keybind overlays, and dynamic theming.")
         lbl_u.setStyleSheet("color: #8A8A98; margin-left: 24px; margin-bottom: 8px;")
 
-        # Hyprland Card
         self.rb_hyprland = QtWidgets.QRadioButton("Hyprland")
         lbl_h = QtWidgets.QLabel("  Dynamic tiling Wayland compositor with smooth fluid animations, hyprlock, hypridle, and waybar.")
         lbl_h.setStyleSheet("color: #8A8A98; margin-left: 24px; margin-bottom: 8px;")
 
-        # Niri Card
         self.rb_niri = QtWidgets.QRadioButton("Niri")
         lbl_n = QtWidgets.QLabel("  Scrollable tiling Wayland compositor focused on horizontal workspace strips.")
         lbl_n.setStyleSheet("color: #8A8A98; margin-left: 24px;")
@@ -332,6 +369,45 @@ class InstallerWindow(QtWidgets.QMainWindow):
         g_layout.addWidget(lbl_h)
         g_layout.addWidget(self.rb_niri)
         g_layout.addWidget(lbl_n)
+
+        layout.addWidget(group)
+        layout.addStretch()
+        return page
+
+    def create_page_dm(self):
+        page = QtWidgets.QWidget()
+        layout = QtWidgets.QVBoxLayout(page)
+
+        title = QtWidgets.QLabel("Select Display Manager & Login Greeter")
+        title.setStyleSheet("font-size: 20px; font-weight: bold; color: #7AA3FF;")
+        layout.addWidget(title)
+
+        desc = QtWidgets.QLabel("Choose your preferred graphical login manager / greeter:")
+        desc.setStyleSheet("color: #A0A0B0; margin-bottom: 10px;")
+        layout.addWidget(desc)
+
+        group = QtWidgets.QGroupBox("Display Manager Options")
+        g_layout = QtWidgets.QVBoxLayout(group)
+
+        self.rb_dm_noctalia = QtWidgets.QRadioButton("Noctalia Greeter (greetd) (Recommended)")
+        self.rb_dm_noctalia.setChecked(True)
+        lbl_ng = QtWidgets.QLabel("  Modern greetd frontend with frosted Gaussian blur, translucency, user avatar integration, and seamless Umbriel auto-dispatch.")
+        lbl_ng.setStyleSheet("color: #8A8A98; margin-left: 24px; margin-bottom: 8px;")
+
+        self.rb_dm_sddm = QtWidgets.QRadioButton("SDDM (Simple SDDM 2 Theme)")
+        lbl_sddm = QtWidgets.QLabel("  Standard Simple Desktop Display Manager with simple_sddm_2 theme customization.")
+        lbl_sddm.setStyleSheet("color: #8A8A98; margin-left: 24px; margin-bottom: 8px;")
+
+        self.rb_dm_none = QtWidgets.QRadioButton("None / Console Login")
+        lbl_none = QtWidgets.QLabel("  Skip display manager installation; boot directly to a standard TTY login prompt.")
+        lbl_none.setStyleSheet("color: #8A8A98; margin-left: 24px;")
+
+        g_layout.addWidget(self.rb_dm_noctalia)
+        g_layout.addWidget(lbl_ng)
+        g_layout.addWidget(self.rb_dm_sddm)
+        g_layout.addWidget(lbl_sddm)
+        g_layout.addWidget(self.rb_dm_none)
+        g_layout.addWidget(lbl_none)
 
         layout.addWidget(group)
         layout.addStretch()
@@ -404,14 +480,14 @@ class InstallerWindow(QtWidgets.QMainWindow):
         title.setStyleSheet("font-size: 20px; font-weight: bold; color: #7AA3FF;")
         layout.addWidget(title)
 
-        desc = QtWidgets.QLabel("Select dotfile modules to deploy using GNU Stow into your home directory:")
-        desc.setStyleSheet("color: #A0A0B0;")
-        layout.addWidget(desc)
+        self.lbl_stow_desc = QtWidgets.QLabel("Select dotfile modules to deploy using GNU Stow into your home directory:")
+        self.lbl_stow_desc.setStyleSheet("color: #A0A0B0;")
+        layout.addWidget(self.lbl_stow_desc)
 
         group = QtWidgets.QGroupBox("Stow Modules")
         g_layout = QtWidgets.QVBoxLayout(group)
 
-        self.cb_stow_common = QtWidgets.QCheckBox("common (Alacritty, Ghostty, Btop, Rofi, Waybar, Wallust, SwayNC)")
+        self.cb_stow_common = QtWidgets.QCheckBox("common (Alacritty, Ghostty, Foot, Btop, Rofi, Waybar, Wallust, SwayNC)")
         self.cb_stow_common.setChecked(True)
         self.cb_stow_shell = QtWidgets.QCheckBox("shell (.bashrc, .zshrc, shell aliases & zsh themes)")
         self.cb_stow_shell.setChecked(True)
@@ -454,21 +530,25 @@ class InstallerWindow(QtWidgets.QMainWindow):
         title.setStyleSheet("font-size: 20px; font-weight: bold; color: #7AA3FF;")
         layout.addWidget(title)
 
+        self.lbl_summary_profile = QtWidgets.QLabel()
         self.lbl_summary_wm = QtWidgets.QLabel()
+        self.lbl_summary_dm = QtWidgets.QLabel()
         self.lbl_summary_pkgs = QtWidgets.QLabel()
         self.lbl_summary_stow = QtWidgets.QLabel()
         self.lbl_summary_aur = QtWidgets.QLabel()
 
         group = QtWidgets.QGroupBox("Selected Configuration")
         g_layout = QtWidgets.QVBoxLayout(group)
+        g_layout.addWidget(self.lbl_summary_profile)
         g_layout.addWidget(self.lbl_summary_wm)
+        g_layout.addWidget(self.lbl_summary_dm)
         g_layout.addWidget(self.lbl_summary_pkgs)
         g_layout.addWidget(self.lbl_summary_stow)
         g_layout.addWidget(self.lbl_summary_aur)
 
         layout.addWidget(group)
 
-        warn = QtWidgets.QLabel("Click 'Next' to begin installation. Packages will be installed and dotfiles will be stowed into your home directory.")
+        warn = QtWidgets.QLabel("Click 'Install Now' to begin installation.")
         warn.setStyleSheet("color: #F5C96B; margin-top: 10px;")
         layout.addWidget(warn)
 
@@ -507,7 +587,7 @@ class InstallerWindow(QtWidgets.QMainWindow):
         title.setStyleSheet("font-size: 22px; font-weight: bold; color: #5FA172;")
         layout.addWidget(title)
 
-        desc = QtWidgets.QLabel("Your Arch Linux system replication and dotfiles deployment is complete!\n\nIt is highly recommended to reboot your system now to start your new environment.")
+        desc = QtWidgets.QLabel("Your Arch Linux system installation is complete!\n\nIt is highly recommended to reboot your system now to start your new environment.")
         desc.setStyleSheet("font-size: 14px; color: #E8E8EA; margin-top: 15px;")
         desc.setWordWrap(True)
         layout.addWidget(desc)
@@ -521,7 +601,7 @@ class InstallerWindow(QtWidgets.QMainWindow):
         layout.addStretch()
         return page
 
-    # --- Helper Functions & Actions ---
+    # --- Actions ---
 
     def set_package_preset(self, preset):
         for pkg, item in self.pkg_items_map.items():
@@ -535,7 +615,10 @@ class InstallerWindow(QtWidgets.QMainWindow):
                 item.setCheckState(0, QtCore.Qt.CheckState.Checked if is_rec else QtCore.Qt.CheckState.Unchecked)
 
     def collect_user_selections(self):
-        # 1. WM Choice
+        # 1. Profile
+        self.is_vanilla = self.rb_profile_vanilla.isChecked()
+
+        # 2. WM Choice
         if self.rb_umbriel.isChecked():
             self.selected_wm = "wm-umbriel"
         elif self.rb_hyprland.isChecked():
@@ -543,24 +626,34 @@ class InstallerWindow(QtWidgets.QMainWindow):
         else:
             self.selected_wm = "wm-niri"
 
-        # 2. Selected packages
+        # 3. DM Choice
+        if self.rb_dm_noctalia.isChecked():
+            self.selected_dm = "noctalia-greeter"
+        elif self.rb_dm_sddm.isChecked():
+            self.selected_dm = "sddm"
+        else:
+            self.selected_dm = "none"
+
+        # 4. Packages
         self.selected_packages = set(self.pm.read_package_file("core.txt"))
         self.selected_packages.update(self.pm.read_package_file(f"{self.selected_wm}.txt"))
+        self.selected_packages.update(self.dm.get_dm_packages(self.selected_dm))
 
         for pkg, item in self.pkg_items_map.items():
             if item.checkState(0) == QtCore.Qt.CheckState.Checked:
                 self.selected_packages.add(pkg)
 
-        # 3. Selected Stow Modules
+        # 5. Stow Modules
         self.selected_stow_modules = set()
-        if self.cb_stow_common.isChecked(): self.selected_stow_modules.add("common")
-        if self.cb_stow_shell.isChecked(): self.selected_stow_modules.add("shell")
-        if self.cb_stow_wm.isChecked(): self.selected_stow_modules.add(self.selected_wm)
-        if self.cb_stow_noctalia.isChecked(): self.selected_stow_modules.add("noctalia")
-        if self.cb_stow_bin.isChecked(): self.selected_stow_modules.add("bin")
-        if self.cb_stow_wallpapers.isChecked(): self.selected_stow_modules.add("wallpapers")
+        if not self.is_vanilla:
+            if self.cb_stow_common.isChecked(): self.selected_stow_modules.add("common")
+            if self.cb_stow_shell.isChecked(): self.selected_stow_modules.add("shell")
+            if self.cb_stow_wm.isChecked(): self.selected_stow_modules.add(self.selected_wm)
+            if self.cb_stow_noctalia.isChecked(): self.selected_stow_modules.add("noctalia")
+            if self.cb_stow_bin.isChecked(): self.selected_stow_modules.add("bin")
+            if self.cb_stow_wallpapers.isChecked(): self.selected_stow_modules.add("wallpapers")
 
-        # 4. AUR helper
+        # 6. AUR helper
         self.aur_helper = "yay" if self.rb_yay.isChecked() else "paru"
 
     def update_summary_page(self):
@@ -570,25 +663,33 @@ class InstallerWindow(QtWidgets.QMainWindow):
             "wm-hyprland": "Hyprland",
             "wm-niri": "Niri"
         }
+        dm_names = {
+            "noctalia-greeter": "Noctalia Greeter (greetd + blur + avatar)",
+            "sddm": "SDDM (Simple SDDM 2)",
+            "none": "None (Console / TTY)"
+        }
+        self.lbl_summary_profile.setText(f"<b>Installation Profile:</b> {'Vanilla (Packages Only)' if self.is_vanilla else 'Full Custom Dotfiles & Themes'}")
         self.lbl_summary_wm.setText(f"<b>Window Manager:</b> {wm_names.get(self.selected_wm)}")
+        self.lbl_summary_dm.setText(f"<b>Display Manager:</b> {dm_names.get(self.selected_dm)}")
         self.lbl_summary_pkgs.setText(f"<b>Total Packages to Install:</b> {len(self.selected_packages)}")
-        self.lbl_summary_stow.setText(f"<b>Stow Modules to Deploy:</b> {', '.join(self.selected_stow_modules)}")
+        stow_text = ", ".join(self.selected_stow_modules) if self.selected_stow_modules else "None (Vanilla Profile)"
+        self.lbl_summary_stow.setText(f"<b>Stow Modules to Deploy:</b> {stow_text}")
         self.lbl_summary_aur.setText(f"<b>AUR Helper:</b> {self.aur_helper}")
 
     def update_nav_buttons(self):
         idx = self.stack.currentIndex()
         self.step_list.setCurrentRow(idx)
 
-        self.btn_back.setEnabled(idx > 0 and idx < 5)
-        self.btn_next.setEnabled(idx < 6)
+        self.btn_back.setEnabled(idx > 0 and idx < 6)
+        self.btn_next.setEnabled(idx < 7)
 
-        if idx == 4:
+        if idx == 5:
             self.btn_next.setText("Install Now 🚀")
-        elif idx == 5:
+        elif idx == 6:
             self.btn_back.setEnabled(False)
             self.btn_next.setEnabled(False)
             self.btn_next.setText("Installing...")
-        elif idx == 6:
+        elif idx == 7:
             self.btn_back.setEnabled(False)
             self.btn_next.setText("Finished ✓")
             self.btn_next.setEnabled(False)
@@ -597,10 +698,10 @@ class InstallerWindow(QtWidgets.QMainWindow):
 
     def go_next(self):
         idx = self.stack.currentIndex()
-        if idx == 3:
-            self.update_summary_page()
         if idx == 4:
-            self.stack.setCurrentIndex(5)
+            self.update_summary_page()
+        if idx == 5:
+            self.stack.setCurrentIndex(6)
             self.update_nav_buttons()
             self.start_installation()
             return
@@ -635,7 +736,7 @@ class InstallerWindow(QtWidgets.QMainWindow):
 
             # 1. Enable parallel downloads
             self.pm.enable_parallel_downloads(self.append_log)
-            self.set_progress(15, "Separating pacman vs AUR packages...")
+            self.set_progress(15, "Resolving package requirements...")
 
             # Separate pacman vs aur packages
             pacman_pkgs = []
@@ -658,23 +759,31 @@ class InstallerWindow(QtWidgets.QMainWindow):
                     self.set_progress(60, f"Installing {len(aur_pkgs)} AUR packages...")
                     self.pm.install_aur_packages(aur_pkgs, helper, self.append_log)
 
-            # 4. Stow Dotfiles
-            self.set_progress(80, "Deploying dotfiles with GNU Stow...")
-            for mod in self.selected_stow_modules:
-                self.sm.stow_package(mod, self.append_log)
+            # 4. Deploy Dotfiles (Only if Full profile)
+            if not self.is_vanilla:
+                self.set_progress(75, "Deploying dotfiles with GNU Stow...")
+                for mod in self.selected_stow_modules:
+                    self.sm.stow_package(mod, self.append_log)
 
-            self.sm.replace_home_placeholders(self.append_log)
+                self.sm.replace_home_placeholders(self.append_log)
+            else:
+                self.append_log("[*] Vanilla Profile selected: Skipping dotfile deployment.")
 
-            # 5. Check CAC setup if selected
+            # 5. Display Manager Setup
+            if self.selected_dm != "none":
+                self.set_progress(85, f"Configuring {self.selected_dm} display manager...")
+                self.dm.setup_display_manager(self.selected_dm, self.selected_wm, self.append_log)
+
+            # 6. Check CAC setup if selected
             if any("ccid" in p for p in self.selected_packages):
-                self.set_progress(90, "Configuring DoD CAC certificates...")
+                self.set_progress(95, "Configuring DoD CAC certificates...")
                 setup_cac(self.append_log)
 
             self.set_progress(100, "Installation completed!")
             self.append_log("--- All tasks finished successfully! ---")
 
             time.sleep(1)
-            QtCore.QMetaObject.invokeMethod(self.stack, "setCurrentIndex", QtCore.Qt.ConnectionType.QueuedConnection, QtCore.Q_ARG(int, 6))
+            QtCore.QMetaObject.invokeMethod(self.stack, "setCurrentIndex", QtCore.Qt.ConnectionType.QueuedConnection, QtCore.Q_ARG(int, 7))
             QtCore.QMetaObject.invokeMethod(self, "update_nav_buttons", QtCore.Qt.ConnectionType.QueuedConnection)
 
         except Exception as e:

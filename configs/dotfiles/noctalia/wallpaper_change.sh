@@ -4,11 +4,14 @@
 set -euo pipefail
 
 # 1. Read current wallpaper path
-wallpaper_path="${1:-}"
+wallpaper_path="${1:-${NOCTALIA_WALLPAPER_PATH:-}}"
 if [ -z "$wallpaper_path" ]; then
     settings_file="$HOME/.local/state/noctalia/settings.toml"
     if [ -f "$settings_file" ]; then
         wallpaper_path=$(awk -F'"' '/\[wallpaper\.last\]/{flag=1;next} /^\[/{flag=0} flag && /path/{print $2; exit}' "$settings_file")
+        if [ -z "$wallpaper_path" ]; then
+            wallpaper_path=$(awk -F'"' '/\[wallpaper\.default\]/{flag=1;next} /^\[/{flag=0} flag && /path/{print $2; exit}' "$settings_file")
+        fi
     fi
 fi
 
@@ -26,7 +29,8 @@ if command -v wallust >/dev/null 2>&1; then
                 "$HOME/.config/kitty/kitty-themes/01-Wallust.conf" \
                 "$HOME/.config/cava/config" \
                 "$HOME/.config/ghostty/wallust.conf" \
-                "$HOME/.config/alacritty/themes/wallust.toml"; do
+                "$HOME/.config/alacritty/themes/wallust.toml" \
+                "$HOME/.config/umbriel/noctalia.toml"; do
         if [ -L "$file" ]; then
             rm -f "$file"
         fi
@@ -39,7 +43,12 @@ if command -v wallust >/dev/null 2>&1; then
         pkill -USR1 kitty 2>/dev/null || true
     fi
 else
-    echo "Wallust command not found." >&2
+    echo "Wallust command not found (using Noctalia theming)." >&2
+fi
+
+# Reload Umbriel window manager config
+if command -v umbriel >/dev/null 2>&1; then
+    umbriel msg config-reload 2>/dev/null || true
 fi
 
 # 3. Create SDDM cache directory if it doesn't exist

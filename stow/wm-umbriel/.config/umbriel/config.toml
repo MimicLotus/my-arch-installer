@@ -4,10 +4,10 @@
 files = [
   "src/general.toml",
   "src/appearance.toml",
-  "noctalia.toml",
   "src/input.toml",
   "src/keybinds.toml",
   "src/rules.toml",
   "src/workspaces.toml",
   "machines/monolith.toml",
+  "noctalia.toml",
 ]
