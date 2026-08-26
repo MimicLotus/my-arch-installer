@@ -1,0 +1,30 @@
+@import "/home/voidlotus/.cache/noctalia/zen-browser/zen-userContent.css";
+
+/* Translucent Website Canvas - allows wallpaper blur to show through page backdrops */
+@-moz-document url-prefix("http://"), url-prefix("https://"), url-prefix("about:") {
+  html,
+  body,
+  #content,
+  main,
+  #app,
+  #root,
+  .app-container {
+    background-color: rgba(15, 21, 17, 0.65) !important;
+  }
+
+  /* Don't blur or fade text, media players, videos, or controls */
+  video,
+  canvas,
+  img,
+  svg,
+  button,
+  input,
+  textarea,
+  iframe,
+  p,
+  h1, h2, h3, h4, h5, h6,
+  span,
+  a {
+    opacity: 1.0 !important;
+  }
+}
