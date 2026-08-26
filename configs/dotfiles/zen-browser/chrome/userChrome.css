@@ -1,1 +1,11 @@
 @import "/home/voidlotus/.cache/noctalia/zen-browser/zen-userChrome.css";
+
+/* Hide "Managed by your organization" notices */
+#appMenu-fxa-status2[has-enterprise-policies],
+#identity-popup-organization-break,
+#identity-popup-organization-name,
+.enterprise-policy-message,
+#appMenu-fxa-separator,
+#appMenu-fxa-status2 {
+  display: none !important;
+}
