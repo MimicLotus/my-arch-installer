@@ -1,4 +1,5 @@
 @import "/home/voidlotus/.cache/noctalia/zen-browser/zen-userChrome.css";
+@import "zen-themes.css";
 
 /* Hide "Managed by your organization" notices */
 #appMenu-fxa-status2[has-enterprise-policies],
