@@ -2,9 +2,9 @@
 
 [include]
 files = [
-  "noctalia.toml",
   "src/general.toml",
   "src/appearance.toml",
+  "noctalia.toml",
   "src/input.toml",
   "src/keybinds.toml",
   "src/rules.toml",
