@@ -51,12 +51,9 @@ if command -v umbriel >/dev/null 2>&1; then
     umbriel msg config-reload 2>/dev/null || true
 fi
 
-# 3. Create SDDM cache directory if it doesn't exist
+# 3. Handle SDDM cache if directory exists
 sddm_cache="/var/cache/sddm-wallpaper"
-if [ ! -d "$sddm_cache" ]; then
-    echo "SDDM cache directory $sddm_cache does not exist." >&2
-    exit 0
-fi
+if [ -d "$sddm_cache" ]; then
 
 # 4. Copy wallpaper and generate blurred version for SDDM
 echo "Generating blurred wallpaper for SDDM..."
@@ -164,4 +161,5 @@ BypassSystemButtonsChecks="false"
 RightToLeftLayout="false"
 EOF
     chmod 664 "$sddm_cache/theme.conf" 2>/dev/null || true
+fi
 fi

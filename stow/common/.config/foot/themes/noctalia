@@ -1,6 +1,6 @@
 [colors-dark]
 foreground=e0e3de
-background=000000
+background=101412
 regular0=3f4943
 regular1=ffb4ab
 regular2=89d6ae
@@ -19,4 +19,4 @@ bright6=afcebb
 bright7=e0e3de
 selection-foreground=bfc9c1
 selection-background=3f4943
-cursor=000000 e0e3de
+cursor=101412 e0e3de

@@ -68,6 +68,14 @@ class DisplayManagerHelper:
         ]
         avatar_src = next((p for p in avatar_paths if os.path.exists(p)), None)
 
+        # 4. Deploy Polkit rule for passwordless greeter appearance sync
+        polkit_rule_src = os.path.join(self.configs_dir, "noctalia-greeter", "50-noctalia-greeter.rules")
+        if os.path.exists(polkit_rule_src):
+            if log_callback: log_callback("[*] Installing Polkit rule for Noctalia greeter sync...")
+            subprocess.run(["sudo", "mkdir", "-p", "/etc/polkit-1/rules.d"], check=False)
+            subprocess.run(["sudo", "cp", polkit_rule_src, "/etc/polkit-1/rules.d/50-noctalia-greeter.rules"], check=False)
+            subprocess.run(["sudo", "chmod", "644", "/etc/polkit-1/rules.d/50-noctalia-greeter.rules"], check=False)
+
         if avatar_src:
             if log_callback: log_callback(f"[*] Setting up AccountsService avatar for '{current_user}'...")
             subprocess.run(["sudo", "mkdir", "-p", "/var/lib/AccountsService/icons"], check=False)

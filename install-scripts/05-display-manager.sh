@@ -28,6 +28,13 @@ case "${dm_choice:-1}" in
             sudo chmod 644 /var/lib/noctalia-greeter/greeter.toml
         fi
 
+        # Deploy Polkit rule for passwordless greeter appearance sync
+        if [ -f "$SCRIPT_DIR/configs/noctalia-greeter/50-noctalia-greeter.rules" ]; then
+            sudo mkdir -p /etc/polkit-1/rules.d
+            sudo cp "$SCRIPT_DIR/configs/noctalia-greeter/50-noctalia-greeter.rules" /etc/polkit-1/rules.d/50-noctalia-greeter.rules
+            sudo chmod 644 /etc/polkit-1/rules.d/50-noctalia-greeter.rules
+        fi
+
         # User avatar in AccountsService
         CURRENT_USER="${USER:-$(id -un)}"
         AVATAR_PATH="$HOME/Pictures/wallpapers/GlitchLotus.png"
