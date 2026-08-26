@@ -1,33 +1,33 @@
 [colors.primary]
-background = '#101412'
+background = '#000000'
 foreground = '#e0e3de'
 
 [colors.cursor]
-text = '#101412'
+text = '#000000'
 cursor = '#e0e3de'
 
 [colors.vi_mode_cursor]
-text = '#101412'
+text = '#000000'
 cursor = '#89d6ae'
 
 [colors.search.matches]
-foreground = '#3f4943'
+foreground = '#323c36'
 background = '#bac3ff'
 
 [colors.search.focused_match]
-foreground = '#3f4943'
+foreground = '#323c36'
 background = '#89d6ae'
 
 [colors.footer_bar]
-foreground = '#3f4943'
+foreground = '#323c36'
 background = '#e0e3de'
 
 [colors.hints.start]
-foreground = '#3f4943'
+foreground = '#323c36'
 background = '#afcebb'
 
 [colors.hints.end]
-foreground = '#3f4943'
+foreground = '#323c36'
 background = '#afcebb'
 
 [colors.selection]

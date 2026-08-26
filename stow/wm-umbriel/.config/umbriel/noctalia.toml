@@ -1,20 +1,16 @@
+# Wallust template - colors for Umbriel window manager
 [colors]
-background = "#1c211eF0"
-text_primary = "#e0e3deFF"
-text_muted = "#bfc9c1FF"
-accent_primary = "#89d6aeFF"
-accent_secondary = "#afcebbFF"
-warning = "#bac3ffFF"
-error = "#ffb4abFF"
+background = "#1A1E1DF0"
+text_primary = "#D2F1DBFF"
+text_muted = "#809F88FF"
+accent_primary = "#2F6744FF"
+accent_secondary = "#5FA172FF"
+warning = "#2B4C38FF"
+error = "#11211BFF"
 
 [appearance]
-border_focused = "#89d6aeFF"
-border_unfocused = "#3f4943FF"
-scratchpad_border_focused = "#bac3ffFF"
-scratchpad_border_unfocused = "#838dccFF"
-outer_border_color = "#101412FF"
-insert_hint_color = "#bac3ff80"
-backdrop_color = "#3f4943FF"
-
-[overview]
-background_tint = "#10141288"
+border_focused = "#2F6744FF"
+border_unfocused = "#809F88FF"
+scratchpad_border_focused = "#224B34FF"
+scratchpad_border_unfocused = "#809F8880"
+insert_hint_color = "#2F674480"
