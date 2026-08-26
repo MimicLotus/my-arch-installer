@@ -8,7 +8,6 @@ binds {
 
     Mod+Shift+ESCAPE                     { show-hotkey-overlay; }
     Mod+H                               hotkey-overlay-title="Open Hotkeys Cheatsheet" { spawn "alacritty" "--class" "hotkeys-cheatsheet" "-e" "micro" "/home/voidlotus/.config/niri/cfg/hotkeys-cheatsheet.txt"; }
-    Mod+Shift+H                         hotkey-overlay-title="Open Arch Cheatsheet" { spawn "alacritty" "--class" "arch-cheatsheet" "-e" "micro" "/home/voidlotus/.config/niri/cfg/nixos-cheatsheet.txt"; }
 
     // ─── Applications ───
     Mod+Return                          hotkey-overlay-title="Open Terminal: Alacritty" { spawn "alacritty"; }

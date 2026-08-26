@@ -44,7 +44,6 @@
 'Mod+Shift+9' = 'window-move-to-workspace:9'
 'Mod+Shift+Down' = 'workspace-next'
 'Mod+Shift+F' = 'spawn:/home/voidlotus/.config/umbriel/scripts/toggle-window-floating.sh'
-'Mod+Shift+H' = 'spawn:alacritty --class arch-cheatsheet -e micro /home/voidlotus/.config/niri/cfg/nixos-cheatsheet.txt'
 'Mod+Shift+J' = 'spawn:alacritty -e joplin'
 'Mod+Shift+K' = 'window-move-to-scratchpad'
 'Mod+Shift+P' = 'spawn:/home/voidlotus/.config/umbriel/scripts/toggle-screen-recording.sh'

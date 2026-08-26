@@ -7,7 +7,6 @@
   Mod + Return                Open Terminal (Alacritty)
   Mod + Shift + Return        Open File Manager (Thunar)
   Mod + H                     Open Hotkeys Cheatsheet (This window)
-  Mod + Shift + H             Open NixOS Cheatsheet
   Mod + B                     Open Firefox Browser
   Mod + W                     Open Zen Browser
   Mod + Shift + W             Open Google Chrome
