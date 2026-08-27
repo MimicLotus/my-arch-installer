@@ -102,13 +102,23 @@ class StowManager:
                 try:
                     with open(filepath, "r", encoding="utf-8", errors="ignore") as f:
                         content = f.read()
-                    if "{{HOME}}" in content:
-                        new_content = content.replace("{{HOME}}", home)
+                    
+                    changed = False
+                    new_content = content
+                    if "{{HOME}}" in new_content:
+                        new_content = new_content.replace("{{HOME}}", home)
+                        changed = True
+                    if "/home/voidlotus" in new_content and home != "/home/voidlotus":
+                        new_content = new_content.replace("/home/voidlotus", home)
+                        changed = True
+
+                    if changed:
                         with open(filepath, "w", encoding="utf-8") as f:
                             f.write(new_content)
-                        if log_callback: log_callback(f"Substituted {{HOME}} in {file}")
+                        if log_callback: log_callback(f"Substituted home placeholders in {file}")
                 except Exception:
                     pass
+
 
 if __name__ == "__main__":
     sm = StowManager()

@@ -1,4 +1,7 @@
 # Umbriel Wayland Compositor & Shell
+umbriel-git
+xdg-desktop-portal-umbriel-git
+wlroots0.20
 alacritty
 waybar
 mako

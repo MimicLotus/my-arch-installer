@@ -42,6 +42,14 @@ class DisplayManagerHelper:
         }
         session_name = wm_session_map.get(selected_wm, "Umbriel")
 
+        # Ensure wayland session file exists if Umbriel is selected
+        if session_name == "Umbriel" and not os.path.exists("/usr/share/wayland-sessions/umbriel.desktop"):
+            subprocess.run(["sudo", "mkdir", "-p", "/usr/share/wayland-sessions"], check=False)
+            content = "[Desktop Entry]\nName=Umbriel\nComment=Umbriel Wayland Compositor\nExec=start-umbriel\nType=Application\nDesktopNames=Umbriel\n"
+            p = subprocess.Popen(["sudo", "tee", "/usr/share/wayland-sessions/umbriel.desktop"], stdin=subprocess.PIPE, stdout=subprocess.DEVNULL)
+            p.communicate(input=content.encode())
+            subprocess.run(["sudo", "chmod", "644", "/usr/share/wayland-sessions/umbriel.desktop"], check=False)
+
         # 1. Enable accounts-daemon
         if log_callback: log_callback("[*] Enabling accounts-daemon.service...")
         subprocess.run(["sudo", "systemctl", "enable", "--now", "accounts-daemon.service"], check=False)

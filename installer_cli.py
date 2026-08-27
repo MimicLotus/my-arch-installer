@@ -96,8 +96,7 @@ def run_cli_installer():
     print("\n[*] Optimizing pacman config...")
     pm.enable_parallel_downloads(print)
 
-    pacman_pkgs = [p for p in selected_packages if not any(a in p for a in ["-git", "-bin", "noctalia", "spicetify", "wallust", "bibata", "chrome"])]
-    aur_pkgs = [p for p in selected_packages if p not in pacman_pkgs]
+    pacman_pkgs, aur_pkgs = pm.split_packages(selected_packages)
 
     print(f"\n[*] Installing {len(pacman_pkgs)} pacman packages...")
     pm.install_pacman_packages(pacman_pkgs, print)
@@ -108,6 +107,11 @@ def run_cli_installer():
         if helper:
             print(f"\n[*] Installing {len(aur_pkgs)} AUR packages...")
             pm.install_aur_packages(aur_pkgs, helper, print)
+
+    # Ensure Window Manager is built & present (with fallback to source compilation)
+    print(f"\n[*] Verifying {selected_wm} installation...")
+    pm.ensure_wm_installed(selected_wm, print)
+
 
     # Stow Dotfiles (Only in Full profile)
     if not is_vanilla:

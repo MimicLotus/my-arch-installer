@@ -7,7 +7,7 @@ binds {
     // https://docs.noctalia.dev/getting-started/keybinds/
 
     Mod+Shift+ESCAPE                     { show-hotkey-overlay; }
-    Mod+H                               hotkey-overlay-title="Open Hotkeys Cheatsheet" { spawn "alacritty" "--class" "hotkeys-cheatsheet" "-e" "micro" "/home/voidlotus/.config/niri/cfg/hotkeys-cheatsheet.txt"; }
+    Mod+H                               hotkey-overlay-title="Open Hotkeys Cheatsheet" { spawn "alacritty" "--class" "hotkeys-cheatsheet" "-e" "micro" "{{HOME}}/.config/niri/cfg/hotkeys-cheatsheet.txt"; }
 
     // ─── Applications ───
     Mod+Return                          hotkey-overlay-title="Open Terminal: Alacritty" { spawn "alacritty"; }

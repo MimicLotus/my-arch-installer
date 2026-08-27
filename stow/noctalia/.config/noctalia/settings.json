@@ -388,7 +388,7 @@
         "animationDisabled": false,
         "animationSpeed": 1,
         "autoStartAuth": false,
-        "avatarImage": "/home/voidlotus/Pictures/Void lotus pfp.jpg",
+        "avatarImage": "{{HOME}}/Pictures/wallpapers/GlitchLotus.png",
         "boxRadiusRatio": 1,
         "clockFormat": "hh\\nmm",
         "clockStyle": "custom",
@@ -457,7 +457,7 @@
         "screenUnlock": "",
         "session": "",
         "startup": "",
-        "wallpaperChange": "/home/voidlotus/.config/noctalia/wallpaper_change.sh"
+        "wallpaperChange": "{{HOME}}/.config/noctalia/wallpaper_change.sh"
     },
     "idle": {
         "customCommands": "[]",
@@ -726,7 +726,7 @@
     },
     "wallpaper": {
         "automationEnabled": false,
-        "directory": "/home/voidlotus/my-arch-installer/configs/wallpapers",
+        "directory": "{{HOME}}/Pictures/wallpapers",
         "enableMultiMonitorDirectories": false,
         "enabled": true,
         "favorites": [

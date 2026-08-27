@@ -9,5 +9,4 @@ files = [
   "src/rules.toml",
   "src/workspaces.toml",
   "machines/monolith.toml",
-  "noctalia.toml",
 ]

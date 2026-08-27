@@ -1,4 +1,4 @@
-@import "/home/voidlotus/.cache/noctalia/zen-browser/zen-userContent.css";
+@import "{{HOME}}/.cache/noctalia/zen-browser/zen-userContent.css";
 
 /* Hide enterprise banner in Preferences/Settings */
 @-moz-document url-prefix("about:preferences") {

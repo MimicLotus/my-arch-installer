@@ -43,6 +43,37 @@ if ! $HELPER -S --needed --noconfirm "${PACKAGES[@]}"; then
                     echo "wallust installed successfully via cargo."
                     continue
                 fi
+            elif [ "$pkg" = "xdg-desktop-portal-umbriel-git" ] || [ "$pkg" = "xdg-desktop-portal-umbriel" ]; then
+                echo "Attempting direct source build fallback for xdg-desktop-portal-umbriel..."
+                sudo pacman -S --needed --noconfirm git meson ninja pkgconf nlohmann-json tomlplusplus wayland-protocols gtk4 libpipewire sdbus-cpp egl-gbm xdg-desktop-portal cairo libdrm wayland
+                TMP_PORTAL="/tmp/xdg-desktop-portal-umbriel-build-fallback"
+                rm -rf "$TMP_PORTAL"
+                if git clone --depth 1 https://github.com/noctalia-dev/xdg-desktop-portal-umbriel.git "$TMP_PORTAL"; then
+                    if meson setup "$TMP_PORTAL/build" "$TMP_PORTAL" --buildtype=release --prefix=/usr --libexecdir=lib && \
+                       meson compile -C "$TMP_PORTAL/build" && \
+                       sudo meson install -C "$TMP_PORTAL/build"; then
+                        echo "xdg-desktop-portal-umbriel installed successfully from source."
+                        rm -rf "$TMP_PORTAL"
+                        continue
+                    fi
+                fi
+                rm -rf "$TMP_PORTAL"
+            elif [ "$pkg" = "umbriel-git" ] || [ "$pkg" = "umbriel" ]; then
+                echo "Attempting direct source build fallback for Umbriel Compositor..."
+                sudo pacman -S --needed --noconfirm git meson ninja pkgconf nlohmann-json tomlplusplus wayland-protocols wlroots0.20 cairo pango libdrm libinput libxkbcommon pixman wayland jemalloc
+                TMP_UMBRIEL="/tmp/umbriel-build-fallback"
+                rm -rf "$TMP_UMBRIEL"
+                if git clone --depth 1 --recursive https://github.com/noctalia-dev/umbriel.git "$TMP_UMBRIEL"; then
+                    git -C "$TMP_UMBRIEL" submodule update --init --recursive
+                    if meson setup "$TMP_UMBRIEL/build" "$TMP_UMBRIEL" --buildtype=release --prefix=/usr && \
+                       meson compile -C "$TMP_UMBRIEL/build" && \
+                       sudo meson install -C "$TMP_UMBRIEL/build" --skip-subprojects; then
+                        echo "Umbriel Compositor installed successfully from source."
+                        rm -rf "$TMP_UMBRIEL"
+                        continue
+                    fi
+                fi
+                rm -rf "$TMP_UMBRIEL"
             fi
             echo "Warning: Failed to install $pkg"
             FAILED+=("$pkg")
@@ -53,4 +84,5 @@ if ! $HELPER -S --needed --noconfirm "${PACKAGES[@]}"; then
         # If non-critical AUR packages failed, exit 0 so installer can continue
     fi
 fi
+
 

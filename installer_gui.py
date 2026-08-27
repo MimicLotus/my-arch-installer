@@ -738,14 +738,8 @@ class InstallerWindow(QtWidgets.QMainWindow):
             self.pm.enable_parallel_downloads(self.append_log)
             self.set_progress(15, "Resolving package requirements...")
 
-            # Separate pacman vs aur packages
-            pacman_pkgs = []
-            aur_pkgs = []
-            for pkg in self.selected_packages:
-                if any(a in pkg for a in ["-git", "-bin", "noctalia", "spicetify", "wallust", "bibata", "chrome"]):
-                    aur_pkgs.append(pkg)
-                else:
-                    pacman_pkgs.append(pkg)
+            # Separate pacman vs aur packages accurately
+            pacman_pkgs, aur_pkgs = self.pm.split_packages(self.selected_packages)
 
             # 2. Install pacman packages
             self.set_progress(25, f"Installing {len(pacman_pkgs)} pacman packages...")
@@ -753,15 +747,19 @@ class InstallerWindow(QtWidgets.QMainWindow):
 
             # 3. Install AUR helper & AUR packages
             if aur_pkgs:
-                self.set_progress(50, f"Setting up AUR helper ({self.aur_helper})...")
+                self.set_progress(45, f"Setting up AUR helper ({self.aur_helper})...")
                 helper = self.pm.install_aur_helper(self.aur_helper, self.append_log)
                 if helper:
-                    self.set_progress(60, f"Installing {len(aur_pkgs)} AUR packages...")
+                    self.set_progress(55, f"Installing {len(aur_pkgs)} AUR packages...")
                     self.pm.install_aur_packages(aur_pkgs, helper, self.append_log)
 
-            # 4. Deploy Dotfiles (Only if Full profile)
+            # 4. Verify & Ensure Window Manager is built and installed (fallback to source build)
+            self.set_progress(68, f"Verifying {self.selected_wm} installation...")
+            self.pm.ensure_wm_installed(self.selected_wm, self.append_log)
+
+            # 5. Deploy Dotfiles (Only if Full profile)
             if not self.is_vanilla:
-                self.set_progress(75, "Deploying dotfiles with GNU Stow...")
+                self.set_progress(78, "Deploying dotfiles with GNU Stow...")
                 for mod in self.selected_stow_modules:
                     self.sm.stow_package(mod, self.append_log)
 
@@ -769,15 +767,16 @@ class InstallerWindow(QtWidgets.QMainWindow):
             else:
                 self.append_log("[*] Vanilla Profile selected: Skipping dotfile deployment.")
 
-            # 5. Display Manager Setup
+            # 6. Display Manager Setup
             if self.selected_dm != "none":
-                self.set_progress(85, f"Configuring {self.selected_dm} display manager...")
+                self.set_progress(88, f"Configuring {self.selected_dm} display manager...")
                 self.dm.setup_display_manager(self.selected_dm, self.selected_wm, self.append_log)
 
-            # 6. Check CAC setup if selected
+            # 7. Check CAC setup if selected
             if any("ccid" in p for p in self.selected_packages):
                 self.set_progress(95, "Configuring DoD CAC certificates...")
                 setup_cac(self.append_log)
+
 
             self.set_progress(100, "Installation completed!")
             self.append_log("--- All tasks finished successfully! ---")

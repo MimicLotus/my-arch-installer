@@ -14,8 +14,16 @@ read -rp "Select Display Manager [1-3] (Default: 1): " dm_choice || dm_choice="1
 case "${dm_choice:-1}" in
     1)
         echo "[*] Setting up Noctalia Greeter (greetd)..."
-        sudo pacman -S --needed --noconfirm greetd noctalia-greeter accountsservice polkit dbus
+        sudo pacman -S --needed --noconfirm greetd accountsservice polkit dbus
+        if ! command -v noctalia-greeter &>/dev/null && [ ! -f /usr/bin/noctalia-greeter-session ]; then
+            if command -v yay &>/dev/null; then
+                yay -S --needed --noconfirm noctalia-greeter || true
+            elif command -v paru &>/dev/null; then
+                paru -S --needed --noconfirm noctalia-greeter || true
+            fi
+        fi
         sudo systemctl enable --now accounts-daemon.service
+
 
         # Greeter dir and permissions
         sudo mkdir -p /var/lib/noctalia-greeter

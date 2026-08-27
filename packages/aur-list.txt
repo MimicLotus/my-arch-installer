@@ -10,6 +10,10 @@ hyprswitch
 sddm-conf-git
 wallust
 noctalia-git
+noctalia-greeter
+umbriel-git
+xdg-desktop-portal-umbriel-git
+niri-git
 google-chrome
 spicetify-cli
 bibata-cursor-theme

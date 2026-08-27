@@ -1,3 +1,4 @@
 [hooks]
-colors_changed = [ "/home/voidlotus/.config/noctalia/wallpaper_change.sh" ]
-wallpaper_changed = [ "/home/voidlotus/.config/noctalia/wallpaper_change.sh" ]
+colors_changed = [ "{{HOME}}/.config/noctalia/wallpaper_change.sh" ]
+wallpaper_changed = [ "{{HOME}}/.config/noctalia/wallpaper_change.sh" ]
+
